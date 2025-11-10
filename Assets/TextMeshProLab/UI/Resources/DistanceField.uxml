@@ -1,0 +1,22 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/TextMeshProLab/UI/MainStyle.uss?fileID=7433441132597879392&amp;guid=f3f10a110ea134d84a4af3f2a3313e00&amp;type=3#MainStyle" />
+    <ui:VisualElement name="Face" class="propertiesGroup">
+        <ui:Label text="Face" />
+        <TextMeshProLab.Scripts.UI.Controls.ColorControl name="_FaceColor" class="propery" style="justify-content: center; align-items: stretch;" />
+        <TextMeshProLab.Scripts.UI.Controls.RangeValueControl name="_FaceDilate" class="propery" />
+    </ui:VisualElement>
+    <ui:VisualElement name="Outline" class="propertiesGroup">
+        <ui:Label text="Outline" name="Label" />
+        <TextMeshProLab.Scripts.UI.Controls.ColorControl name="_OutlineColor" class="propery" />
+        <TextMeshProLab.Scripts.UI.Controls.RangeValueControl name="_OutlineWidth" class="propery" />
+        <TextMeshProLab.Scripts.UI.Controls.RangeValueControl name="_OutlineSoftness" class="propery" />
+    </ui:VisualElement>
+    <ui:VisualElement name="Underlay" class="propertiesGroup">
+        <ui:Label text="Undelay" name="Label" />
+        <TextMeshProLab.Scripts.UI.Controls.ColorControl name="_UnderlayColor" class="propery" />
+        <TextMeshProLab.Scripts.UI.Controls.RangeValueControl name="_UnderlayOffsetX" class="propery" />
+        <TextMeshProLab.Scripts.UI.Controls.RangeValueControl name="_UnderlayOffsetY" class="propery" />
+        <TextMeshProLab.Scripts.UI.Controls.RangeValueControl name="_UnderlayDilate" class="propery" />
+        <TextMeshProLab.Scripts.UI.Controls.RangeValueControl name="_UnderlaySoftness" class="propery" />
+    </ui:VisualElement>
+</ui:UXML>
