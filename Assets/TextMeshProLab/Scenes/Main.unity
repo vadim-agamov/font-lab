@@ -382,6 +382,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _text: {fileID: 64677949}
   _mainUi: {fileID: 1156837420}
+  _materialsConfig: {fileID: 11400000, guid: 5d27d8de6fc5d4206959ace4964e3039, type: 2}
 --- !u!1 &1331816689
 GameObject:
   m_ObjectHideFlags: 0

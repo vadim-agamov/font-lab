@@ -12,7 +12,7 @@ namespace UI
     {
         private readonly Dictionary<string, Action<VisualElement, Material>> _editors = new()
         {
-            { "TextMeshPro/Distance Field", DistantField}
+            { "TextMeshPro/Distance Field", (element, material) => CustomEditor(element, material, "DistanceField") },
         };
 
 
@@ -106,11 +106,10 @@ namespace UI
             container.Add(rangeValueControl);
         }
 
-
-        private static void DistantField(VisualElement container, Material material)
+        private static void CustomEditor(VisualElement container, Material material, string uxmlPath)
         {
             var visualTree = new VisualElement();
-            Resources.Load<VisualTreeAsset>("DistanceField").CloneTree(visualTree);
+            Resources.Load<VisualTreeAsset>(uxmlPath).CloneTree(visualTree);
             visualTree.style.flexGrow = 1;
             visualTree.style.flexShrink = 0;
             visualTree.style.flexDirection = FlexDirection.Row;
