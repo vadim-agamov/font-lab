@@ -1,0 +1,12 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/TextMeshProLab/UI/MainStyle.uss?fileID=7433441132597879392&amp;guid=f3f10a110ea134d84a4af3f2a3313e00&amp;type=3#MainStyle" />
+    <ui:VisualElement name="NewPresetPopup" class="popup" style="align-self: center; flex-direction: column; top: 50%; position: absolute; left: 50%;">
+        <ui:Label text="Create New Preset" name="Header" class="popupHeader" />
+        <ui:TextField label="Name" name="Name" />
+        <ui:DropdownField label="Font" name="Font" />
+        <ui:VisualElement style="flex-grow: 0; flex-direction: row; flex-shrink: 0; justify-content: space-evenly;">
+            <ui:Button text="Create" name="Create" class="button" />
+            <ui:Button text="Cancel" name="Cancel" class="button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

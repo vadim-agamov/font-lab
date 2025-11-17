@@ -1,10 +1,10 @@
 using System.Linq;
+using System.Text;
 using Configs;
 using TextMeshProLab.Scripts.UI.Controls;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UIElements;
-
 
 namespace UI
 {
@@ -17,6 +17,9 @@ namespace UI
         private UIDocument _mainUi;
         
         [SerializeField]
+        private WindowsManager _windowsManager;
+        
+        [SerializeField]
         private MaterialsConfig  _materialsConfig;
         
         private RangeValueControl _fontSize;
@@ -24,6 +27,9 @@ namespace UI
         private TextField _textInput;
         private DropdownField _materialsDropdown;
         private DropdownField _fontsDropdown;
+        private Button _exportButton;
+        private Button _importButton;
+        private Button _createButton;
         private readonly ShaderCustomEditor _shaderCustomEditor = new ShaderCustomEditor();
 
         private void Start()
@@ -33,6 +39,12 @@ namespace UI
             _textInput = _mainUi.rootVisualElement.Q<TextField>("TextInput");
             _materialsDropdown =  _mainUi.rootVisualElement.Q<DropdownField>("MaterialsDropdown");
             _fontsDropdown =  _mainUi.rootVisualElement.Q<DropdownField>("FontsDropdown");
+            _exportButton = _mainUi.rootVisualElement.Q<Button>("ExportButton");
+            _importButton = _mainUi.rootVisualElement.Q<Button>("ImportButton");
+            _createButton = _mainUi.rootVisualElement.Q<Button>("CreateButton");
+
+            _exportButton.RegisterCallback<ClickEvent>(Export);
+            _createButton.RegisterCallback<ClickEvent>(Create);
 
             var startSize = _text.fontSize;
             _fontSize.Value = startSize;
@@ -56,6 +68,18 @@ namespace UI
             ReloadShaderEditor();
         }
 
+        private void Create(ClickEvent _)
+        {
+            _windowsManager.Create<CreateNewPresetWindow>();
+        }
+
+        private void Export(ClickEvent _)
+        {
+            var json = _text.Serialize();
+            var data = Encoding.UTF8.GetBytes(json);
+            WebGLDownloader.Download("preset.json", data);
+        }
+
         private void ReloadPresets()
         {
             _materialsDropdown.UnregisterValueChangedCallback(OnPresetChanged);
@@ -66,11 +90,15 @@ namespace UI
 
         private void OnPresetChanged(ChangeEvent<string> evt)
         {
-            Debug.Log($"{evt.newValue} -- {_fontsDropdown.value}");
+            var preset = _text.Serialize();
+            
             _text.fontMaterial = _materialsConfig.FontItems
                 .Single(x => x.Font.name == _fontsDropdown.value)
                 .Materials
                 .Single(m => m.name == evt.newValue);
+            
+            _text.Deserialize(preset);
+            
             ReloadShaderEditor();
         }
 

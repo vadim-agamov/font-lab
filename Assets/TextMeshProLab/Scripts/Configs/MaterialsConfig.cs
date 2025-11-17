@@ -20,10 +20,9 @@ namespace Configs
         [SerializeField]
         private FontItem[] _fontItems;
 
-        // public IReadOnlyList<Material> Materials => _materials;
-        
         public IReadOnlyList<FontItem> FontItems => _fontItems;
-
+        
+#if UNITY_EDITOR
         private void OnValidate()
         {
             _fontItems = AssetDatabase.FindAssets("t:TMP_FontAsset")
@@ -31,17 +30,6 @@ namespace Configs
                 .Select(AssetDatabase.LoadAssetAtPath<TMP_FontAsset>)
                 .Select(fontAsset => new FontItem { Font = fontAsset, Materials = GetCompatibleMaterials(fontAsset) })
                 .ToArray();
-
-            // _materials = 
-            //     AssetDatabase.FindAssets("t:Material")
-            //         .Select(AssetDatabase.GUIDToAssetPath)
-            //         .Select(AssetDatabase.LoadAssetAtPath<Material>)
-            //         .Where(m => m != null && m.shader != null)
-            //         .Where(m => !m.shader.name.Contains("Fallback"))
-            //         .Where(m => m.shader.name.Contains("TextMeshPro"))
-            //         .GroupBy(m => m.name)
-            //         .Select(g => g.First())
-            //         .ToArray();
         }
 
         private static Material[] GetCompatibleMaterials(TMP_FontAsset font)
@@ -101,5 +89,6 @@ namespace Configs
                 .Distinct() // Remove duplicates
                 .ToArray();
         }
+#endif
     }
 }

@@ -123,7 +123,6 @@ namespace UI
             {
                 var propertyName = shader.GetPropertyName(i);
                 var propertyType = shader.GetPropertyType(i);
-                Debug.Log($"{propertyName} - {propertyType}");
 
                 switch (propertyType)
                 {
